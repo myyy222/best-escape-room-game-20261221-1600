@@ -5,7 +5,7 @@
 [![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/myyy222/best-escape-room-game-20261221-1600/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
 
 **THE NINTH TIDE** — a one-room escape game: **1 room · 3 locks · 12 chained
-puzzles · 25 hotspots · 12 tools · 16 journal clues · 3 endings**. You are
+puzzles · 26 hotspots · 12 tools · 16 journal clues · 3 endings**. You are
 Wren, relief keeper, locked in the vault room under the lighthouse as the
 ninth tide climbs the porthole glass. One room in a single frame — rain on
 the glass, the lighthouse beam sweeping past, steam off the kettle, tide

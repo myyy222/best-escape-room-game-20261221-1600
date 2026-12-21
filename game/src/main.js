@@ -92,6 +92,7 @@ const ACTIONS = {
   coat: () => panels.openCoat(ctx),
   kettle: () => panels.openKettle(ctx),
   rug: () => panels.openRug(ctx),
+  lantern: () => panels.openLantern(ctx),
 };
 
 function onHotspot(action) {
@@ -153,7 +154,7 @@ function openEndingChoice() {
   overlay.querySelector("#end-log").onclick = () => finish("log");
   overlay.querySelector("#end-bare").onclick = () => finish("bare");
   overlay.querySelector("#end-keeper").onclick = () => finish("keeper");
-  overlay.querySelector("#end-stay").onclick = () => { overlay.hidden = true; sfx.click(); };
+  overlay.querySelector("#end-stay").onclick = () => { overlay.hidden = true; s.flags.endingOffered = true; sfx.click(); };
 }
 
 function finish(kind) {
@@ -250,7 +251,7 @@ $("btn-save").onclick = () => {
 };
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { panels.closePanel(); $("overlay").hidden = true; }
+  if (e.key === "Escape") { panels.closePanel(); if (!s.ended) $("overlay").hidden = true; }
   if (e.key === "j" || e.key === "J") $("btn-journal").click();
   if (e.key === "h" || e.key === "H") $("btn-hint").click();
   if (e.key === "m" || e.key === "M") $("btn-sound").click();

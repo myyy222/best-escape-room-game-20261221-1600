@@ -66,10 +66,11 @@ ${[150, 470, 790, 1110].map((x) => `<rect x="${x}" y="0" width="26" height="560"
 <text x="546" y="686" text-anchor="middle" font-size="26" fill="#e8cf8a" opacity=".8">✦ 🌊 ✦</text></g>
 
 <!-- hanging lantern -->
+${hotspot("lantern", "Hanging lantern", 606, 96, 68, 86, `
 <g class="sway"><line x1="640" y1="34" x2="640" y2="104" stroke="#8a6d2f" stroke-width="3"/>
 <circle class="lantern-glow" cx="640" cy="146" r="118" fill="url(#lampGlow)"/>
 <rect x="618" y="104" width="44" height="66" rx="9" fill="#2c2114" stroke="url(#brass)" stroke-width="3"/>
-<ellipse cx="640" cy="140" rx="11" ry="20" fill="#ffd97a"/><ellipse cx="640" cy="146" rx="5" ry="11" fill="#fff3cf"/></g>
+<ellipse cx="640" cy="140" rx="11" ry="20" fill="#ffd97a"/><ellipse cx="640" cy="146" rx="5" ry="11" fill="#fff3cf"/></g>`)}
 
 <!-- bookshelf -->
 ${hotspot("books", "Bookshelf — pull in order", 34, 96, 128, 300, `

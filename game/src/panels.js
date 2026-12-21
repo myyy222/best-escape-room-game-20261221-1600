@@ -200,6 +200,7 @@ export function openTelescope(ctx) {
   apply();
 }
 
+export function openLantern(ctx) { sfx.click(); clueCard(ctx, "lantern"); }
 export function openBarometer(ctx) { sfx.click(); clueCard(ctx, "barometer"); }
 export function openCoat(ctx) { sfx.click(); clueCard(ctx, "coat"); }
 export function openKettle(ctx) { sfx.click(); clueCard(ctx, "kettle"); }
