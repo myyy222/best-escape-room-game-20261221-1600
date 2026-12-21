@@ -1,0 +1,113 @@
+/* The Ninth Tide — layout, room dressing, panels, inventory */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#e8dfc8;--dim:#9b8f74;--brass:#c9a24b;--brass2:#8a6d2f;--sea:#123a44;--sea2:#0a232c;
+  --panel:#1b1712;--panel2:#26201a;--line:#4a3d2a;--red:#b4452f;--green:#5fae7a;--amber:#e0a83c;
+}
+html,body{height:100%;background:#07090b;color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100vh}
+/* ---------- top bar ---------- */
+#topbar{display:flex;align-items:center;gap:18px;padding:8px 16px;background:linear-gradient(#241c12,#171208);border-bottom:2px solid var(--brass2);z-index:30}
+#brand{font-size:21px;letter-spacing:3px;color:var(--brass);white-space:nowrap}
+#brand small{font-size:12px;letter-spacing:1px;color:var(--dim);font-style:italic}
+#brand-mark{color:#7fd4c9;text-shadow:0 0 12px #2e8f83}
+#objective{flex:1;text-align:center;font-style:italic;color:#d8c9a3;font-size:16px}
+#objective b{color:var(--amber);font-style:normal}
+#top-actions{display:flex;gap:8px;align-items:center}
+#clock{font-variant-numeric:tabular-nums;color:#7fd4c9;font-size:16px;min-width:52px;text-align:right}
+#top-actions button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-family:inherit;font-size:14px;cursor:pointer}
+#top-actions button:hover{border-color:var(--brass);color:var(--brass)}
+#btn-hint.ready{border-color:var(--amber);color:var(--amber);box-shadow:0 0 10px #e0a83c55}
+/* ---------- stage & room ---------- */
+#stage{position:relative;flex:1;min-height:0;background:radial-gradient(120% 90% at 50% 30%,#1d2b30 0%,#0a1418 55%,#05080a 100%)}
+#room{position:absolute;inset:0}
+#room svg{width:100%;height:100%;display:block}
+.hotspot{cursor:pointer}
+.hotspot .halo{fill:#ffd97a;opacity:0;transition:opacity .18s}
+.hotspot:hover .halo{opacity:.16}
+.hotspot:hover .tag{opacity:1}
+.hotspot .tag{opacity:0;transition:opacity .18s;pointer-events:none}
+.hotspot.done{cursor:default}
+@keyframes flicker{0%,100%{opacity:.92}42%{opacity:.78}58%{opacity:1}74%{opacity:.84}}
+.lantern-glow{animation:flicker 3.7s infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.sway{transform-origin:top center;animation:sway 5.2s ease-in-out infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:0}12%{opacity:.9}88%{opacity:.9}100%{transform:translateY(120px);opacity:0}}
+.drip{animation:drip 2.9s linear infinite}
+@keyframes pulse-ring{0%{opacity:.75;r:10}100%{opacity:0;r:34}}
+@keyframes sea-drift{from{transform:translateX(0)}to{transform:translateX(-46px)}}
+.sea-lines{animation:sea-drift 7s linear infinite}
+@keyframes dust-float{0%{transform:translate(0,0);opacity:0}15%{opacity:.55}85%{opacity:.4}100%{transform:translate(26px,-64px);opacity:0}}
+.dust{animation:dust-float 11s linear infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .28s 2}
+@keyframes door-creak{from{transform:perspective(900px) rotateY(0)}to{transform:perspective(900px) rotateY(-38deg)}}
+/* ---------- caption & toast ---------- */
+#caption{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;max-width:78%;background:#100d09e8;border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:8px;padding:10px 18px;font-size:17px;line-height:1.45;text-align:center;z-index:20;pointer-events:none}
+#caption:empty{display:none}
+#caption .who{color:var(--brass);font-variant:small-caps;letter-spacing:1px}
+#toast{position:absolute;top:16px;left:50%;transform:translateX(-50%) translateY(-8px);background:#14261ceF;border:1px solid var(--green);color:#cdeed8;border-radius:999px;padding:8px 22px;font-size:16px;opacity:0;transition:.3s;z-index:25;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---------- close-up panel ---------- */
+#panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#04070acc;z-index:40}
+#panel[hidden]{display:none}
+.card{width:min(680px,92%);max-height:92%;overflow:auto;background:linear-gradient(160deg,#2a2115,#191309);border:2px solid var(--brass2);border-radius:14px;padding:22px 28px;box-shadow:0 24px 70px #000}
+.card h2{color:var(--brass);letter-spacing:2px;font-size:24px;margin-bottom:6px}
+.card .sub{color:var(--dim);font-style:italic;margin-bottom:14px;line-height:1.45}
+.card p{line-height:1.55;margin:8px 0}
+.card .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.card button{background:#332817;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 18px;font-family:inherit;font-size:16px;cursor:pointer}
+.card button:hover{border-color:var(--brass);color:#ffd97a}
+.card button:disabled{opacity:.4;cursor:default}
+.card .close-row{text-align:center;margin-top:16px}
+.clue-note{background:#e9dcba;color:#3a2c16;border-radius:4px;padding:14px 18px;font-style:italic;line-height:1.6;box-shadow:0 4px 14px #0009;transform:rotate(-.6deg)}
+.clue-note b{color:#7a2d1a}
+/* keypad */
+.keypad{display:grid;grid-template-columns:repeat(3,74px);gap:10px;justify-content:center;margin:14px 0}
+.keypad button{height:62px;font-size:24px;border-radius:10px;background:linear-gradient(#3d3a34,#23211d);border:1px solid #5a5344;color:#f2e7c8;box-shadow:0 4px 0 #100e0a}
+.keypad button:active{transform:translateY(3px);box-shadow:0 1px 0 #100e0a}
+.readout{font-family:'Courier New',monospace;font-size:34px;letter-spacing:12px;text-align:center;background:#0b1f16;color:#6fe3a5;border:2px inset #2c4a38;border-radius:8px;padding:8px 0 8px 12px;min-height:60px;text-shadow:0 0 9px #2fae6b}
+.readout.bad{color:#ff7a5c;text-shadow:0 0 9px #b4452f}
+.readout.good{color:#b6ffd2}
+/* safe dial */
+.dial-wrap{display:flex;align-items:center;justify-content:center;gap:22px;margin:10px 0}
+.dial{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#5c5648,#2c2822 62%,#171410);border:6px solid #6d5a33;position:relative;box-shadow:inset 0 0 34px #000,0 10px 26px #000a}
+.dial .needle{position:absolute;left:50%;top:50%;width:6px;height:88px;margin-left:-3px;background:linear-gradient(#ffd97a,#b4452f);border-radius:3px;transform-origin:50% 0;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.dial .hub{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#e8cf8a,#8a6d2f)}
+.dial .num{position:absolute;font-size:17px;color:#e8dfc8;transform:translate(-50%,-50%)}
+.combo-slots{display:flex;gap:12px;justify-content:center;font-size:30px}
+.combo-slots span{width:52px;height:60px;line-height:60px;text-align:center;background:#100d09;border:1px solid var(--line);border-radius:8px;color:var(--amber)}
+/* books / symbols */
+.books{display:flex;gap:8px;justify-content:center;align-items:flex-end;margin:16px 0}
+.book{width:56px;border-radius:4px 4px 2px 2px;cursor:pointer;border:1px solid #00000088;color:#f4ead0;display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform .2s;box-shadow:inset -6px 0 10px #0006}
+.book:hover{transform:translateY(-8px)}
+.book.picked{transform:translateY(-20px);outline:2px solid #ffd97a}
+/* clock */
+.clockface{width:220px;height:220px;margin:8px auto;border-radius:50%;background:radial-gradient(circle,#efe3c2 58%,#d8c49a);border:10px solid #5a4226;position:relative;box-shadow:0 12px 30px #000a}
+.clockface .hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:4px}
+.hand.hour{width:9px;height:62px;margin-left:-4.5px;background:#2c2114}
+.hand.minute{width:6px;height:92px;margin-left:-3px;background:#7a2d1a}
+.clockface .tick{position:absolute;left:50%;top:50%;font-size:19px;color:#4a3a20;transform:translate(-50%,-50%)}
+/* journal / overlay */
+#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#04070ad9;z-index:50}
+#overlay[hidden]{display:none}
+.journal-list{text-align:left;line-height:1.65}
+.journal-list li{margin:10px 0 10px 20px}
+.journal-list .empty{color:var(--dim);font-style:italic;list-style:none;margin-left:0}
+.big-title{font-size:44px;letter-spacing:6px;color:var(--brass);text-align:center;text-shadow:0 0 26px #c9a24b66}
+.ending-stats{display:flex;gap:26px;justify-content:center;margin:16px 0;color:var(--dim)}
+.ending-stats b{display:block;font-size:26px;color:var(--ink);text-align:center}
+select,input[type=text]{background:#100d09;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-family:inherit;font-size:15px}
+/* ---------- inventory ---------- */
+#inventory-bar{display:flex;align-items:center;gap:16px;padding:10px 16px;background:linear-gradient(#1d160d,#120d06);border-top:2px solid var(--brass2);z-index:30;min-height:96px}
+#inventory-label{letter-spacing:3px;color:var(--dim);font-size:13px;writing-mode:vertical-rl;transform:rotate(180deg)}
+#inventory{display:flex;gap:10px;flex:1;flex-wrap:wrap}
+.slot{width:86px;height:74px;background:#241b10;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;position:relative;transition:.15s}
+.slot:hover{border-color:var(--brass);transform:translateY(-2px)}
+.slot.selected{border-color:#ffd97a;box-shadow:0 0 14px #e0a83c88;background:#33250f}
+.slot .icon{font-size:30px;line-height:1;filter:drop-shadow(0 3px 4px #000)}
+.slot .name{font-size:11.5px;color:#d8c9a3;text-align:center;line-height:1.1;padding:0 3px}
+.slot.empty{cursor:default;opacity:.35;border-style:dashed}
+.slot .used{position:absolute;top:3px;right:6px;color:var(--green);font-size:13px}
+#selected-note{color:var(--dim);font-style:italic;max-width:250px;font-size:14px;line-height:1.4}
+@media (max-width:900px){#brand small{display:none}#selected-note{display:none}.slot{width:70px}}

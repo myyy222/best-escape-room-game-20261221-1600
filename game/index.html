@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ninth Tide — a one-room escape</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="brand-mark">◉</span> THE NINTH TIDE <small>a one-room escape</small></div>
+    <div id="objective" title="Current objective"></div>
+    <div id="top-actions">
+      <span id="clock" title="Time in the room"></span>
+      <button id="btn-journal" title="Clues you have found (J)">✎ Journal</button>
+      <button id="btn-hint" title="A hint, once the room has stalled (H)">? Hint</button>
+      <button id="btn-sound" title="Sound on/off (M)">♪</button>
+      <button id="btn-save" title="Save / load / restart">☰</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="room" aria-label="The keeper's vault room"></div>
+    <div id="toast" role="status"></div>
+    <div id="caption"></div>
+    <section id="panel" hidden aria-label="Close-up"></section>
+    <section id="overlay" hidden></section>
+  </main>
+
+  <footer id="inventory-bar">
+    <div id="inventory-label">INVENTORY</div>
+    <div id="inventory"></div>
+    <div id="selected-note">Click a thing in the room. Click an item, then where to use it.</div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
