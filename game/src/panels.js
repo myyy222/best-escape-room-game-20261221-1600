@@ -75,15 +75,16 @@ export function openBooks(ctx) {
     <div class="books">${BOOKS.map((b) =>
       `<div class="book" data-book="${b.id}" title="${b.title}" style="background:${b.color};height:${b.h}px">${b.glyph}<br><small style="font-size:11px">${b.title}</small></div>`).join("")}</div>
     <p id="book-status" style="text-align:center">Pull four, in the sea's order.</p>`);
+  let bookLocked = false;
   cardEl.querySelectorAll("[data-book]").forEach((node) => node.onclick = () => {
     const id = node.dataset.book;
-    if (pulled.includes(id)) return;
+    if (bookLocked || pulled.includes(id)) return;
     pulled.push(id); node.classList.add("picked"); sfx.book(); ctx.s.moves++;
     const status = cardEl.querySelector("#book-status");
     if (BOOK_ORDER[pulled.length - 1] !== id) {
       sfx.locked(); status.innerHTML = "A dull <i>thunk</i> from the desk. Wrong order — the books slide home.";
-      cardEl.classList.add("shake");
-      setTimeout(() => { pulled = []; cardEl.querySelectorAll(".book").forEach((b) => b.classList.remove("picked")); cardEl.classList.remove("shake"); }, 650);
+      cardEl.classList.add("shake"); bookLocked = true;
+      setTimeout(() => { pulled = []; bookLocked = false; cardEl.querySelectorAll(".book").forEach((b) => b.classList.remove("picked")); cardEl.classList.remove("shake"); }, 650);
       return;
     }
     status.textContent = `The desk clicks, deep inside. (${pulled.length} of 4)`;
@@ -256,6 +257,7 @@ export function openSafe(ctx) {
     seq.length = 0; [0, 1, 2].forEach((i) => cardEl.querySelector(`#c${i}`).textContent = "·"); sfx.click();
   };
   cardEl.querySelector("#dial-stop").onclick = () => {
+    if (seq.length >= 3) return;
     seq.push(dial); sfx.dialStop(); s.moves++; show();
     if (seq.length < 3) return;
     if (checkSafe(seq)) {

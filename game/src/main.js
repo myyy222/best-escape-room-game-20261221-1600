@@ -112,6 +112,15 @@ function maybeDoor(force = false) {
     if (force || panels.panelOpen() === false) setTimeout(openEndingChoice, force ? 600 : 1400);
   }
 }
+// Closing any close-up with the door ready re-offers the ending, so
+// choosing "not yet" can never strand the player outside the choice.
+setInterval(() => {
+  if (locksOpen(s) === 3 && s.flags.oiled && !s.ended &&
+      !panels.panelOpen() && $("overlay").hidden && !s.flags.endingOffered) {
+    s.flags.endingOffered = true; openEndingChoice();
+  }
+  if (panels.panelOpen() || !$("overlay").hidden) s.flags.endingOffered = false;
+}, 1200);
 
 function openEndingChoice() {
   if (s.ended) return;
