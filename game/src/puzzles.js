@@ -37,6 +37,7 @@ export function objective(s) {
   const f = s.flags;
   if (s.ended) return "The tide decides the rest.";
   if (!f.drawerOpen) return "Objective: <b>open the desk drawer</b> — the keeper shelved by the sea's order.";
+  if (!f.radioTuned && !s.items.copperWire) return "Objective: <b>tune the dead radio</b> — find where the forecast hides in the static.";
   if (!f.power) return "Objective: <b>restore power</b> — the keypad eats current; feed the fuse box.";
   if (!f.clockSet) return "Objective: <b>set the clock right</b> — she stopped when the light went out.";
   if (!f.chestOpen) return "Objective: <b>open the sea chest</b> — something sang; something answered.";
@@ -53,6 +54,10 @@ const HINTS = [
     "The note says books first. The shelf itself names the order: rise, shine, break, warn.",
     "What rises is the tide; what shines, the stars; what breaks, wrecks; what warns, bells.",
     "Pull, in order: 🌊 Tides, ✦ Stars, ⚓ Wrecks, 🔔 Bells. The drawer will trust you."] },
+  { when: (s) => s.flags.drawerOpen && !s.flags.radioTuned && !s.items.copperWire, tiers: [
+    "The radio is not dead, only lost. Static has a shape; turn the dial slowly.",
+    "The forecast lives where the needle points at the number the room keeps repeating.",
+    "Tune the radio to 99.0 — nine and nine — then take the copper wire from its back."] },
   { when: (s) => s.flags.drawerOpen && !s.flags.power, tiers: [
     "Power before pride. The fuse box is screwed shut, and something inside is burnt.",
     "Screwdriver on the fuse box. Then it wants a fuse — and a length of bright copper.",
@@ -114,8 +119,27 @@ export function checkClock(s) { return s.clock.hour === CODES.clock.hour && s.cl
 export function checkWheel(seq) { return seq.join(",") === CODES.wheel.join(","); }
 
 export function locksOpen(s) { return Object.values(s.locks).filter(Boolean).length; }
+
+// The twelve-link chain, shown as a progress rail so the player always
+// sees how much of the room has answered — and how much still waits.
+export const CHAIN = [
+  { icon: "📚", label: "Books", done: (s) => s.flags.drawerOpen },
+  { icon: "🗄️", label: "Drawer", done: (s) => !!s.items.screwdriver },
+  { icon: "📻", label: "Radio", done: (s) => s.flags.radioTuned || !!s.items.copperWire },
+  { icon: "⚡", label: "Power", done: (s) => s.flags.power },
+  { icon: "🕰️", label: "Clock", done: (s) => s.flags.clockSet },
+  { icon: "🧰", label: "Chest", done: (s) => s.flags.chestOpen },
+  { icon: "🕯️", label: "Candle", done: (s) => s.flags.candleLit },
+  { icon: "🔐", label: "Safe", done: (s) => s.flags.safeOpen },
+  { icon: "🗝️", label: "Lock 1", done: (s) => s.locks.brass },
+  { icon: "🔢", label: "Lock 2", done: (s) => s.locks.keypad },
+  { icon: "☸️", label: "Lock 3", done: (s) => s.locks.wheel },
+  { icon: "🚪", label: "Door", done: (s) => s.flags.oiled },
+];
+export function chainDone(s) { return CHAIN.filter((c) => c.done(s)).length; }
 export function score(s, seconds) {
-  const base = 1000 + locksOpen(s) * 500 + s.journal.length * 60;
+  const base = 1000 + locksOpen(s) * 500 + s.journal.length * 60
+    + chainDone(s) * 40 + (s.items.brassMoth ? 150 : 0) + (s.items.starChart ? 150 : 0);
   const timeBonus = Math.max(0, 900 - seconds);
   const hintCost = s.hintsUsed * 45;
   return Math.max(0, base + timeBonus - hintCost);

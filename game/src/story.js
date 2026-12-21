@@ -20,6 +20,8 @@ export const ITEMS = {
   oilCan:      { icon: "🫗", name: "Oil can", blurb: "For hinges that have forgotten how to be hinges." },
   matchbox:    { icon: "🔥", name: "Matches", blurb: "Three left. The lantern is already lit; the candle is not." },
   lens:        { icon: "🔍", name: "Reading lens", blurb: "Makes small print confess." },
+  brassMoth:   { icon: "🦋", name: "Brass moth", blurb: "A keeper's good-luck token, hidden under the rug. It hums near locks." },
+  starChart:   { icon: "✨", name: "Star chart", blurb: "Nine stars, one circled twice: the keeper's own constellation." },
 };
 
 export const CLUES = {
@@ -33,6 +35,12 @@ export const CLUES = {
   chestNote: { title: "Inside the chest", text: "The crank handle, the brass key, and chalk on the lid: “<b>Oil the hinge</b> before you ask the door to move.”" },
   mirror:    { title: "Behind the mirror", text: "Pencilled on the wall, backwards until you read it in the glass: “<b>The candle remembers what the lantern forgets.</b>”" },
   map:       { title: "The chart on the wall", text: "Soundings around the rock. One channel is inked red and labelled, in a steady hand: “<b>Out, if you must. But take the log.</b>”" },
+  telescope: { title: "Through the telescope", text: "Nine stars over the rock, and the ninth is circled twice in the keeper's chart. “<b>Count the lights that stay.</b>” The radio, the sails, the stars — the room keeps saying the same last number." },
+  barometer: { title: "The barometer", text: "The needle has fallen past STORM to a mark scratched by hand: <b>NINTH</b>. Under the glass, a slip: “When she falls this far, <b>oil, light, and leave</b> — in that order.”" },
+  rug:       { title: "Under the rug", text: "A brass moth, a chalk arrow pointing at the door, and floorboards worn by ninety years of pacing. Someone waited here, nightly, for exactly this tide." },
+  coat:      { title: "The keeper's coat", text: "Salt-stiff pockets: a stub of candle, a fishhook, and a folded tide table with tonight circled three times. “<b>Relief keeper arrives. Door sticks. Sorry.</b>”" },
+  kettle:    { title: "The kettle", text: "Still warm. Two cups set out, though only one keeper ever came. The steam spells nothing, but it tries." },
+  lantern:   { title: "The hanging lantern", text: "Trimmed, filled, and hung where its light touches every lock at once. The keeper lit the room like an argument: <b>everything visible, nothing obvious</b>." },
 };
 
 export const BOOKS = [

@@ -3,7 +3,7 @@
 
 import { AMBIENT, CLUES, ENDINGS, INTRO, ITEMS } from "./story.js";
 import { renderRoom } from "./scene.js";
-import { newState, objective, hintReady, hintWaitSeconds, nextHint, locksOpen, score, has, progress } from "./puzzles.js";
+import { newState, objective, hintReady, hintWaitSeconds, nextHint, locksOpen, score, has, progress, CHAIN, chainDone } from "./puzzles.js";
 import * as panels from "./panels.js";
 import { startAudio, sfx, isMuted, setMuted } from "./audio.js";
 
@@ -34,6 +34,15 @@ function render() {
   });
   renderInventory();
   $("btn-hint").classList.toggle("ready", hintReady(s) && !s.ended);
+  const chainEl = $("chain");
+  if (chainEl) {
+    const done = chainDone(s);
+    chainEl.innerHTML = `<span class="chain-title">THE CHAIN ${done}/12</span>` + CHAIN.map((c, i) => {
+      const isDone = c.done(s);
+      const isNext = !isDone && CHAIN.slice(0, i).every((p) => p.done(s));
+      return `<span class="chain-step ${isDone ? "done" : isNext ? "next" : ""}" title="${c.label}">${c.icon}<small>${c.label}</small></span>${i < CHAIN.length - 1 ? '<span class="chain-link">›</span>' : ""}`;
+    }).join("") + `<span class="chain-locks">🔒 ${locksOpen(s)}/3 locks · ✎ ${s.journal.length}/${Object.keys(CLUES).length} clues</span>`;
+  }
 }
 
 function renderInventory() {
@@ -78,6 +87,11 @@ const ACTIONS = {
   candle: () => panels.openCandle(ctx),
   lensSpot: () => panels.openLens(ctx),
   valve: () => panels.openValve(ctx),
+  telescope: () => panels.openTelescope(ctx),
+  barometer: () => panels.openBarometer(ctx),
+  coat: () => panels.openCoat(ctx),
+  kettle: () => panels.openKettle(ctx),
+  rug: () => panels.openRug(ctx),
 };
 
 function onHotspot(action) {
@@ -127,6 +141,7 @@ function openEndingChoice() {
   const overlay = $("overlay"); overlay.hidden = false;
   const canKeep = s.flags.candleLit && has(s, "logbook");
   overlay.innerHTML = `<div class="card" style="text-align:center">
+    <div class="panel-art art-dawn"></div>
     <div class="big-title">THE DOOR</div>
     <p class="sub">Three locks open, hinge oiled, tide at the threshold.<br>What do you carry out of the ninth tide?</p>
     <div class="row" style="flex-direction:column;align-items:stretch">
@@ -268,15 +283,17 @@ const shot = new URLSearchParams(location.search).get("shot");
 function preset(name) {
   // A mid-game room: power on, drawer open, inventory full, locks waiting.
   s.flags.drawerOpen = true; s.flags.power = true; s.flags.paintingTilted = true;
+  s.flags.radioTuned = true; s.flags.scopeSharp = true;
   s.flags.clockSet = true; s.clock = { hour: 8, minute: 47 };
   s.flags.chestUnlocked = true; s.flags.chestOpen = true; s.flags.candleLit = true;
-  ["screwdriver", "fuse", "copperWire", "crank", "brassKey", "logbook", "oilCan", "matchbox"]
+  ["screwdriver", "fuse", "copperWire", "crank", "brassKey", "logbook", "oilCan", "matchbox", "lens", "brassMoth", "starChart"]
     .forEach((id) => { s.items[id] = true; });
   s.used.fuse = true; s.used.copperWire = true;
-  ["note", "painting", "tideGauge", "clockNote", "radio", "drawer"].forEach((id) => s.journal.push(id));
-  s.tide = 6;
-  if (name === "keypad") { s.locks.brass = true; render(); panels.openKeypad(ctx); }
-  else if (name === "safe") { s.locks.brass = true; render(); panels.openSafe(ctx); }
+  ["note", "painting", "tideGauge", "clockNote", "radio", "drawer", "telescope", "barometer"].forEach((id) => s.journal.push(id));
+  s.tide = 6; s.moves = 41;
+  if (name === "keypad") { s.flags.safeOpen = true; s.items.tideKey = true; s.locks.brass = true; render(); panels.openKeypad(ctx); }
+  else if (name === "safe") { render(); panels.openSafe(ctx); }
+  else if (name === "radio") { s.flags.radioTuned = false; delete s.items.copperWire; render(); panels.openRadio(ctx); }
   else if (name === "ending") {
     s.locks = { brass: true, keypad: true, wheel: true };
     s.flags.safeOpen = true; s.flags.oiled = true; s.items.tideKey = true;

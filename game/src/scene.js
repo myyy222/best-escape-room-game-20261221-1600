@@ -247,6 +247,63 @@ ${doorOpen ? `<rect x="944" y="78" width="288" height="484" fill="#cfe8e2" opaci
   <text x="1088" y="330" text-anchor="middle" font-size="34" fill="#ffffff" font-family="Georgia">🌅 OUT</text>` : ""}
 <path d="M930 576 q 80 -16 158 0 t 158 0 l 0 10 l -316 0 z" fill="#1d5a6b" opacity=".75"/>
 
+<!-- telescope on its tripod, aimed at the porthole stars -->
+${hotspot("telescope", "Telescope — nine stars", 612, 300, 96, 120, `
+  <g transform="rotate(-24 660 340)">
+    <rect x="612" y="328" width="96" height="24" rx="11" fill="#5a4226" stroke="url(#brass)" stroke-width="3"/>
+    <rect x="688" y="332" width="22" height="16" rx="5" fill="url(#brass)"/>
+    <circle cx="618" cy="340" r="10" fill="#9fc4c9" opacity=".85"/>
+  </g>
+  <path d="M652 356 L624 424 M660 358 L660 426 M668 356 L696 424" stroke="#33240f" stroke-width="7" stroke-linecap="round"/>
+  <text x="660" y="444" text-anchor="middle" font-size="13" fill="#c9a24b" font-family="Georgia">✨ nine stars</text>`)}
+
+<!-- barometer, needle fallen past storm -->
+${hotspot("barometer", "Barometer — falling", 790, 368, 62, 96, `
+  <rect x="796" y="372" width="50" height="88" rx="24" fill="#33240f" stroke="url(#brass)" stroke-width="3"/>
+  <circle cx="821" cy="404" r="19" fill="#efe3c2"/>
+  <line x1="821" y1="404" x2="808" y2="392" stroke="#b4452f" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="821" cy="404" r="3.5" fill="#8a6d2f"/>
+  <text x="821" y="444" text-anchor="middle" font-size="10" fill="#e8cf8a" font-family="Georgia">NINTH</text>`)}
+
+<!-- keeper's coat on its hook -->
+${hotspot("coat", "Keeper's coat", 884, 300, 44, 128, `
+  <circle cx="906" cy="306" r="5" fill="url(#brass)"/>
+  <path d="M890 316 q 16 -12 32 0 l 6 104 q -22 10 -44 0 z" fill="#2e4638" stroke="#16241c" stroke-width="3"/>
+  <rect x="892" y="380" width="12" height="16" fill="#243a2e"/><rect x="908" y="380" width="12" height="16" fill="#243a2e"/>
+  <text x="906" y="352" text-anchor="middle" font-size="17">🧥</text>`)}
+
+<!-- kettle steaming on the shelf -->
+${hotspot("kettle", "Kettle — still warm", 748, 462, 64, 52, `
+  <g class="steam"><path d="M772 470 q -6 -14 2 -24" stroke="#cfe8e2" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+  <path d="M788 470 q 6 -14 -2 -24" stroke="#cfe8e2" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/></g>
+  <ellipse cx="780" cy="496" rx="26" ry="17" fill="#4a5a5e" stroke="#232a2c" stroke-width="3"/>
+  <path d="M758 490 q -16 -4 -18 -16" fill="none" stroke="#4a5a5e" stroke-width="6" stroke-linecap="round"/>
+  <path d="M762 482 q 18 -16 36 0" fill="none" stroke="#232a2c" stroke-width="4"/>`)}
+
+<!-- rug: something small and brass beneath -->
+${hotspot("rug", s.items.brassMoth ? "Rug — chalk arrow" : "Rug — a lump beneath", 330, 632, 430, 84, `
+  <polygon points="352,646 738,646 792,704 298,704" fill="none" stroke="#ffd97a55" stroke-width="2" stroke-dasharray="7 6"/>
+  ${s.items.brassMoth ? "" : `<text x="640" y="682" font-size="21" opacity=".9">🦋</text>`}
+  <text x="546" y="664" text-anchor="middle" font-size="13" fill="#e8cf8a99" font-family="Georgia">ninety years of pacing</text>`)}
+
+<!-- rain on the porthole glass, lighthouse beam sweeping past -->
+<g clip-path="url(#portClip)">
+  <polygon class="beam" points="470,168 560,96 574,132" fill="#ffdf9e" opacity=".20"/>
+  ${Array.from({ length: 12 }, (_, i) => `<line class="rain" x1="${398 + i * 13}" y1="${92 + (i % 4) * 18}" x2="${392 + i * 13}" y2="${112 + (i % 4) * 18}" stroke="#bfe0e6" stroke-width="2" opacity=".55" style="animation-delay:${(i * 0.23).toFixed(2)}s"/>`).join("")}
+  <path d="M410 120 q 10 -9 20 0 q 10 -9 20 0" fill="none" stroke="#0c1113" stroke-width="3" opacity=".8"/>
+</g>
+<!-- tide water creeping across the floorboards -->
+<path d="M0 700 q 160 -14 320 0 t 320 0 t 320 0 t 320 0 l 0 20 l -1280 0 z" fill="#1d5a6b" opacity="${0.25 + Math.min(0.5, s.tide * 0.03)}"/>
+<ellipse cx="300" cy="676" rx="90" ry="9" fill="#7fd4c9" opacity=".14"/>
+<ellipse cx="880" cy="688" rx="120" ry="10" fill="#7fd4c9" opacity=".12"/>
+<!-- jars, bottles and hanging keys: a lived-in room -->
+<g opacity=".92">${[0, 1, 2].map((i) => `<rect x="${852 + i * 24}" y="${470 - (i % 2) * 8}" width="16" height="${30 + (i % 2) * 8}" rx="4" fill="${["#33506e", "#1f6f6b", "#6e3a2a"][i]}" stroke="#00000066"/>`).join("")}
+<rect x="846" y="502" width="84" height="7" fill="#33240f"/></g>
+<g><line x1="180" y1="252" x2="180" y2="282" stroke="#8a6d2f" stroke-width="2"/>
+<text x="180" y="304" text-anchor="middle" font-size="20">🗝️</text>
+<line x1="204" y1="252" x2="204" y2="274" stroke="#8a6d2f" stroke-width="2"/>
+<text x="204" y="294" text-anchor="middle" font-size="16">🔑</text></g>
+
 <!-- dust in the lamplight -->
 ${Array.from({ length: 16 }, (_, i) => `<circle class="dust" cx="${240 + (i * 61) % 820}" cy="${180 + (i * 47) % 330}" r="${1.6 + (i % 3)}" fill="#ffdf9e" style="animation-delay:${(i * 0.9).toFixed(1)}s"/>`).join("")}
 <rect width="1280" height="720" fill="none" stroke="#000" stroke-width="26" opacity=".45"/>

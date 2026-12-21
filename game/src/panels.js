@@ -11,9 +11,9 @@ export function mountPanel(node) { el = node; }
 export function closePanel() { if (el) { el.hidden = true; el.innerHTML = ""; } }
 export function panelOpen() { return el && !el.hidden; }
 
-function card(title, sub, body) {
+function card(title, sub, body, art = "") {
   el.hidden = false;
-  el.innerHTML = `<div class="card"><h2>${title}</h2><div class="sub">${sub}</div>${body}
+  el.innerHTML = `<div class="card">${art ? `<div class="panel-art ${art}"></div>` : ""}<h2>${title}</h2><div class="sub">${sub}</div>${body}
     <div class="close-row"><button data-close>← Back to the room</button></div></div>`;
   el.querySelector("[data-close]").onclick = () => { sfx.click(); closePanel(); };
   return el.querySelector(".card");
@@ -114,10 +114,100 @@ export function openDesk(ctx) {
 
 export function openRadio(ctx) {
   const s = ctx.s; sfx.click();
-  const extra = has(s, "copperWire") ? `<p>The radio's guts are lighter now. The forecast still loops: <b>nine… nine…</b></p>`
-    : `<p>Its back panel is loose. Inside: a bright coil of <b>copper wire</b>, exactly the sort a fuse box dreams of.</p>
-       <div class="row"><button data-take="copperWire">Take 🧵 Copper wire</button></div>`;
-  const cardEl = clueCard(ctx, "radio", extra);
+  if (s.flags.radioTuned || has(s, "copperWire")) {
+    const extra = has(s, "copperWire")
+      ? `<p>The radio's guts are lighter now. The forecast still loops: <b>nine… nine…</b></p>`
+      : `<p>Its back panel is loose. Inside: a bright coil of <b>copper wire</b>, exactly the sort a fuse box dreams of.</p>
+         <div class="row"><button data-take="copperWire">Take 🧵 Copper wire</button></div>`;
+    const cardEl = clueCard(ctx, "radio", extra);
+    wireTake(ctx, cardEl);
+    return;
+  }
+  // Tuning puzzle: drag through static to the frequency the room repeats.
+  let freq = 91.7;
+  const cardEl = card("The dead radio", "Static, and something inside it trying to be a voice. Tune slowly.", `
+    <div class="radio-face">
+      <div class="radio-dial"><span id="freq-read">91.7</span><small>MHz</small></div>
+      <div class="static-bars" id="static-bars">${"<i></i>".repeat(18)}</div>
+      <p id="radio-voice" class="radio-voice">…shhh… krrk… shhh…</p>
+      <input type="range" id="freq" min="875" max="1080" step="1" value="917" aria-label="Radio frequency">
+      <div class="freq-scale"><span>87.5</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+    </div>
+    <p class="sub" style="text-align:center">The keeper pencilled on the casing: “<i>she only speaks on her own number, twice</i>.”</p>`, "art-radio");
+  const slider = cardEl.querySelector("#freq");
+  const render = () => {
+    freq = Number(slider.value) / 10;
+    const dist = Math.abs(freq - 99.0);
+    cardEl.querySelector("#freq-read").textContent = freq.toFixed(1);
+    cardEl.querySelectorAll("#static-bars i").forEach((bar, i) => {
+      const base = Math.max(8, 44 - dist * 9);
+      bar.style.height = `${base * (0.45 + ((i * 37) % 10) / 14)}px`;
+      bar.style.opacity = dist < 0.4 ? 1 : 0.45;
+    });
+    cardEl.querySelector("#radio-voice").innerHTML =
+      dist < 0.05 ? "“…<b>nine</b>… the ninth tide… <b>nine</b>…” — clear as a bell."
+      : dist < 1.2 ? "“…n—ne… the n—nth t—de…” — almost. Slower."
+      : dist < 4 ? "…shhh… a voice, far under the static…"
+      : "…shhh… krrk… shhh…";
+  };
+  slider.oninput = () => { sfx.dialTick(); render(); };
+  slider.onchange = () => {
+    s.moves++;
+    if (Math.abs(freq - 99.0) < 0.05) {
+      s.flags.radioTuned = true; progress(s); learn(s, "radio"); sfx.chime();
+      ctx.toast("📻 99.0 — the forecast, clear: nine… nine…");
+      ctx.say("<span class=\"who\">The radio</span> — “…<b>nine</b>… the ninth tide… <b>nine</b>…” The last digit of something is nine. And its back panel just came loose.");
+      ctx.rerender(); setTimeout(() => openRadio(ctx), 800);
+    }
+  };
+  render();
+}
+
+export function openTelescope(ctx) {
+  const s = ctx.s; sfx.click();
+  let focus = 30;
+  const cardEl = card("The telescope", "Brass, salt-flecked, aimed through the porthole at nine stars.", `
+    <div class="scope-view" id="scope-view">
+      ${[[22, 30], [34, 18], [46, 36], [55, 22], [63, 40], [72, 26], [80, 44], [88, 30], [50, 55]]
+        .map(([x, y], i) => `<span class="scope-star ${i === 8 ? "ninth" : ""}" style="left:${x}%;top:${y}%">✦</span>`).join("")}
+      <span class="scope-moon">🌙</span>
+    </div>
+    <input type="range" id="focus" min="0" max="100" value="30" aria-label="Telescope focus">
+    <p id="focus-note" class="sub" style="text-align:center">Blurred. Turn the focus ring until the ninth star stops swimming.</p>
+    ${has(s, "starChart") ? "" : `<div class="row"><button id="take-chart" disabled>Take ✨ Star chart</button></div>`}`, "art-scope");
+  const slider = cardEl.querySelector("#focus");
+  const apply = () => {
+    focus = Number(slider.value);
+    const blur = Math.abs(focus - 72) / 9;
+    cardEl.querySelector("#scope-view").style.filter = `blur(${blur.toFixed(1)}px) brightness(${1.15 - blur / 14})`;
+    const sharp = Math.abs(focus - 72) <= 4;
+    cardEl.querySelector("#focus-note").innerHTML = sharp
+      ? "Sharp. <b>Nine stars</b>, and the ninth circled twice on the keeper's chart."
+      : "Blurred. Turn the focus ring until the ninth star stops swimming.";
+    const btn = cardEl.querySelector("#take-chart");
+    if (btn) btn.disabled = !sharp;
+    if (sharp && !s.flags.scopeSharp) {
+      s.flags.scopeSharp = true; progress(s); learn(s, "telescope"); sfx.chime(); ctx.rerender();
+    }
+  };
+  slider.oninput = () => { sfx.dialTick(); apply(); };
+  const btn = cardEl.querySelector("#take-chart");
+  if (btn) btn.onclick = () => {
+    give(s, "starChart"); sfx.pick(); ctx.toast("Picked up: Star chart");
+    ctx.say("<span class=\"who\">You</span> — nine stars, one circled twice. The room keeps saying the same last number.");
+    ctx.rerender(); closePanel();
+  };
+  apply();
+}
+
+export function openBarometer(ctx) { sfx.click(); clueCard(ctx, "barometer"); }
+export function openCoat(ctx) { sfx.click(); clueCard(ctx, "coat"); }
+export function openKettle(ctx) { sfx.click(); clueCard(ctx, "kettle"); }
+export function openRug(ctx) {
+  const s = ctx.s; sfx.click();
+  if (has(s, "brassMoth")) { clueCard(ctx, "rug"); return; }
+  const cardEl = clueCard(ctx, "rug",
+    `<div class="row"><button data-take="brassMoth">Take 🦋 Brass moth</button></div>`);
   wireTake(ctx, cardEl);
 }
 
@@ -245,7 +335,7 @@ export function openSafe(ctx) {
       <button id="dial-plus" style="font-size:26px">⟳</button>
     </div>
     <p style="text-align:center" id="dial-read">Dial at <b>0</b></p>
-    <div class="row"><button id="dial-stop">⏺ Stop here</button><button id="dial-reset">Reset</button></div>`);
+    <div class="row"><button id="dial-stop">⏺ Stop here</button><button id="dial-reset">Reset</button></div>`, "art-safe");
   const show = () => {
     cardEl.querySelector("#needle").style.transform = `rotate(${dial * 36 + 180}deg)`;
     cardEl.querySelector("#dial-read").innerHTML = `Dial at <b>${dial}</b>`;
@@ -288,7 +378,8 @@ export function openKeypad(ctx) {
   const cardEl = card("Lock 2 — keypad", "Four digits. Three in plain sight, one on the air.", `
     <div class="readout" id="readout">_ _ _ _</div>
     <div class="keypad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "C", 0, "⏎"].map((k) =>
-      `<button data-key="${k}">${k}</button>`).join("")}</div>`);
+      `<button data-key="${k}">${k}</button>`).join("")}</div>
+    <p class="sub" style="text-align:center">⛵ sails 2 · 7 · 4 &nbsp;·&nbsp; 📻 the forecast's last word</p>`, "art-door");
   const readout = cardEl.querySelector("#readout");
   const show = (cls = "") => {
     readout.className = "readout " + cls;
