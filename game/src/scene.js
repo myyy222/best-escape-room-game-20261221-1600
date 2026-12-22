@@ -16,14 +16,15 @@ function hotspot(action, label, x, y, w, h, inner, done = false) {
 function lockBadge(x, y, n, name, open) {
   const c = open ? "#5fae7a" : "#b4452f";
   return `<g>
-    <circle cx="${x}" cy="${y}" r="17" fill="#171208" stroke="${c}" stroke-width="3"/>
-    <text x="${x}" y="${y + 6}" text-anchor="middle" font-size="16" fill="${c}" font-family="Georgia">${open ? "✓" : n}</text>
-    <text x="${x + 24}" y="${y + 5}" font-size="15" fill="#e8dfc8" font-family="Georgia">${name}</text>
+    <circle cx="${x}" cy="${y}" r="21" fill="#171208" stroke="${c}" stroke-width="4"/>
+    <text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-weight="bold" fill="${c}" font-family="Georgia">${open ? "✓" : n}</text>
+    <text x="${x + 30}" y="${y + 6}" font-size="18" fill="#e8dfc8" font-family="Georgia">${name}${open ? " — OPEN" : ""}</text>
   </g>`;
 }
 
 export function renderRoom(s) {
-  const tideY = 250 - Math.min(120, s.tide * 6); // waterline inside porthole
+  const tideY = 252 - Math.min(138, s.tide * 9); // waterline: each lock lifts it 27px
+  const locksOpenCount = ["brass", "keypad", "wheel"].filter((k) => s.locks[k]).length;
   const power = s.flags.power;
   const doorOpen = s.flags.doorOpen;
   return `
@@ -233,8 +234,8 @@ ${[990, 1060, 1130, 1196].map((x) => `<line x1="${x}" y1="84" x2="${x}" y2="556"
 <circle cx="1088" cy="140" r="34" fill="#0e2c3d" stroke="url(#brass)" stroke-width="6"/>
 <path d="M1058 148 q 15 -10 30 0 t 30 0" fill="none" stroke="#7fd4c9" stroke-width="3"/>
 <text x="1088" y="112" text-anchor="middle" font-size="17" letter-spacing="3" fill="#e8cf8a" font-family="Georgia">THE DOOR · 3 LOCKS</text>
-${lockBadge(982, 208, 1, "Brass key", s.locks.brass)}
-${lockBadge(982, 248, 2, "Keypad code", s.locks.keypad)}
+${lockBadge(982, 200, 1, "Brass key", s.locks.brass)}
+${lockBadge(982, 244, 2, "Keypad code", s.locks.keypad)}
 ${lockBadge(982, 288, 3, "Tide wheel", s.locks.wheel)}
 </g>
 ${hotspot("doorKey", s.locks.brass ? "Lock 1 — open ✓" : "Lock 1 — brass keyhole", 956, 320, 104, 96, `
@@ -305,10 +306,14 @@ ${hotspot("rug", s.items.brassMoth ? "Rug — chalk arrow" : "Rug — a lump ben
   ${Array.from({ length: 12 }, (_, i) => `<line class="rain" x1="${398 + i * 13}" y1="${92 + (i % 4) * 18}" x2="${392 + i * 13}" y2="${112 + (i % 4) * 18}" stroke="#bfe0e6" stroke-width="2" opacity=".55" style="animation-delay:${(i * 0.23).toFixed(2)}s"/>`).join("")}
   <path d="M410 120 q 10 -9 20 0 q 10 -9 20 0" fill="none" stroke="#0c1113" stroke-width="3" opacity=".8"/>
 </g>
-<!-- tide water creeping across the floorboards -->
-<path d="M0 700 q 160 -14 320 0 t 320 0 t 320 0 t 320 0 l 0 20 l -1280 0 z" fill="#1d5a6b" opacity="${0.25 + Math.min(0.5, s.tide * 0.03)}"/>
-<ellipse cx="300" cy="676" rx="90" ry="9" fill="#7fd4c9" opacity=".14"/>
-<ellipse cx="880" cy="688" rx="120" ry="10" fill="#7fd4c9" opacity=".12"/>
+<!-- tide water flooding the floorboards: higher with every lock opened -->
+<g pointer-events="none">
+<path d="M0 ${724 - s.tide * 4} q 160 -16 320 0 t 320 0 t 320 0 t 320 0 l 0 ${s.tide * 4} l -1280 0 z" fill="#14606e" opacity="${0.34 + Math.min(0.34, s.tide * 0.02)}"/>
+<path d="M0 ${724 - s.tide * 4} q 160 -16 320 0 t 320 0 t 320 0 t 320 0" fill="none" stroke="#7fd4c9" stroke-width="4" opacity=".85"/>
+<ellipse cx="300" cy="${716 - s.tide * 4}" rx="110" ry="9" fill="#bfe8e2" opacity=".20"/>
+<ellipse cx="880" cy="${718 - s.tide * 4}" rx="140" ry="10" fill="#bfe8e2" opacity=".18"/>
+<text x="64" y="${712 - s.tide * 4}" font-size="21" font-weight="bold" fill="#bfe8e2" font-family="Georgia">🌊 TIDE ${s.tide} ▲</text>
+</g>
 <!-- jars, bottles and hanging keys: a lived-in room -->
 <g opacity=".92">${[0, 1, 2].map((i) => `<rect x="${852 + i * 24}" y="${470 - (i % 2) * 8}" width="16" height="${30 + (i % 2) * 8}" rx="4" fill="${["#33506e", "#1f6f6b", "#6e3a2a"][i]}" stroke="#00000066"/>`).join("")}
 <rect x="846" y="502" width="84" height="7" fill="#33240f"/></g>
@@ -320,11 +325,16 @@ ${hotspot("rug", s.items.brassMoth ? "Rug — chalk arrow" : "Rug — a lump ben
 <!-- dust in the lamplight -->
 ${Array.from({ length: 16 }, (_, i) => `<circle class="dust" cx="${240 + (i * 61) % 820}" cy="${180 + (i * 47) % 330}" r="${1.6 + (i % 3)}" fill="#ffdf9e" style="animation-delay:${(i * 0.9).toFixed(1)}s"/>`).join("")}
 <rect width="1280" height="720" fill="none" stroke="#000" stroke-width="26" opacity=".45"/>
-<!-- mechanism banner: the causal rule, readable in three seconds -->
-<g>
-  <rect x="190" y="4" width="900" height="84" rx="10" fill="#0b1414ee" stroke="#c9a24b" stroke-width="2.5"/>
-  <text x="640" y="44" text-anchor="middle" font-size="37" font-weight="bold" letter-spacing="2" fill="#ffd97a" font-family="Georgia">EVERY LOCK RAISES THE TIDE</text>
-  <text x="640" y="74" text-anchor="middle" font-size="20" fill="#7fd4c9" font-family="Georgia">1 room · 3 locks · 12 chained puzzles · 26 hotspots · 3 endings</text>
+<!-- mechanism banner: one causal line, readable in three seconds -->
+<g pointer-events="none">
+  <rect x="250" y="2" width="780" height="56" rx="10" fill="#0b1414f2" stroke="#c9a24b" stroke-width="2.5"/>
+  <text x="640" y="42" text-anchor="middle" font-size="38" font-weight="bold" letter-spacing="2" fill="#ffd97a" font-family="Georgia">🌊 EVERY LOCK RAISES THE TIDE 🌊</text>
 </g>
+${locksOpenCount > 0 && !doorOpen ? `
+<!-- the cost of progress, stated where the water answers -->
+<g pointer-events="none">
+  <rect x="238" y="590" width="404" height="46" rx="23" fill="#0b2b33f2" stroke="#7fd4c9" stroke-width="2.5"/>
+  <text x="440" y="621" text-anchor="middle" font-size="23" font-weight="bold" fill="#bfe8e2" font-family="Georgia">🔓 ${locksOpenCount}/3 LOCKS OPEN → TIDE +${locksOpenCount * 3} ▲▲▲</text>
+</g>` : ""}
 </svg>`;
 }

@@ -37,7 +37,7 @@ function render() {
   const chainEl = $("chain");
   if (chainEl) {
     const done = chainDone(s);
-    chainEl.innerHTML = `<span class="chain-title">THE CHAIN ${done}/12</span>` + CHAIN.map((c, i) => {
+    chainEl.innerHTML = `<span class="chain-title">THE CHAIN ${done}/12 · 🌊 TIDE ${s.tide} ▲</span>` + CHAIN.map((c, i) => {
       const isDone = c.done(s);
       const isNext = !isDone && CHAIN.slice(0, i).every((p) => p.done(s));
       return `<span class="chain-step ${isDone ? "done" : isNext ? "next" : ""}" title="${c.label}">${c.icon}<small>${c.label}</small></span>${i < CHAIN.length - 1 ? '<span class="chain-link">›</span>' : ""}`;
@@ -303,9 +303,12 @@ function preset(name) {
     render(); openEndingChoice();
   } else {
     // Cover moment: lock 1 just opened — and the tide answered.
-    s.locks.brass = true; s.tide = 11; s.moves = 52;
+    // startedAt back-dated so the tide clock itself holds tide 11:
+    // 1 + 315s/45 + 3 for the opened lock.
+    s.locks.brass = true; s.flags.safeOpen = true; s.items.tideKey = true;
+    s.tide = 11; s.moves = 52; s.startedAt = Date.now() - 315000;
     render();
-    ctx.say("<span class=\"who\">Lock 1 opens</span> — and the ninth tide climbs the glass. <b>Every lock raises the tide.</b> Key, numbers, wheel — before the room fills.", 60000);
+    ctx.say("<span class=\"who\">Lock 1 opens</span> — and the tide climbs the glass. <b>Key, numbers, wheel</b> — before the room fills.", 60000);
   }
 }
 if (shot) preset(shot);

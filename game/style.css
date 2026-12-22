@@ -176,3 +176,20 @@ input[type=range]{width:100%;accent-color:var(--amber);height:34px;cursor:pointe
 .combo-slots span{width:46px;height:52px;line-height:52px;font-size:26px}
 .scope-view{height:190px}
 .big-title{font-size:38px}
+
+/* ---------- v4: slimmer chrome, the room is the picture ---------- */
+#topbar{padding:4px 14px;gap:14px}
+#brand{font-size:19px}
+#objective{font-size:15px}
+#top-actions button{padding:4px 10px;font-size:13px}
+#chain{padding:3px 12px}
+.chain-step{min-width:40px;padding:2px;font-size:17px}
+.chain-step small{display:none}
+.chain-title{font-size:13px}
+.chain-locks{font-size:14px;color:#7fd4c9}
+#inventory-bar{min-height:66px;padding:5px 14px}
+#inventory-label,#selected-note{display:none}
+.slot{width:64px;height:54px}
+.slot .icon{font-size:22px}
+.slot .name{font-size:10px}
+#caption{bottom:10px;max-width:54%;font-size:15px;padding:7px 16px}
