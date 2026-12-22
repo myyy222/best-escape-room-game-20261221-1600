@@ -4,8 +4,11 @@
 [![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/myyy222/best-escape-room-game-20261221-1600/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
 [![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/myyy222/best-escape-room-game-20261221-1600/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
 
-**THE NINTH TIDE** — a one-room escape game: **1 room · 3 locks · 12 chained
-puzzles · 26 hotspots · 12 tools · 16 journal clues · 3 endings**. You are
+**THE NINTH TIDE — every lock you open raises the tide** · 1 room · 3 locks ·
+12 chained puzzles · 26 hotspots · 12 tools · 16 journal clues · 3 endings.
+The tide is the clock and the cost: it climbs with time, and each lock you
+open lifts it three more marks up the porthole glass — progress itself floods
+the room, so the order you solve in is the whole game. You are
 Wren, relief keeper, locked in the vault room under the lighthouse as the
 ninth tide climbs the porthole glass. One room in a single frame — rain on
 the glass, the lighthouse beam sweeping past, steam off the kettle, tide

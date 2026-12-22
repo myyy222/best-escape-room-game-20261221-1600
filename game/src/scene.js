@@ -49,8 +49,20 @@ export function renderRoom(s) {
   <clipPath id="paintClip"><rect x="196" y="86" width="196" height="138"/></clipPath>
 </defs>
 
-<!-- walls, floor, beams -->
+<!-- walls, floor, beams: one-point perspective, single lantern light -->
 <rect width="1280" height="720" fill="url(#wall)"/>
+<polygon points="0,0 150,86 150,560 0,720" fill="#22302f"/>
+<polygon points="1280,0 1130,86 1130,560 1280,720" fill="#1a2626"/>
+<polygon points="150,86 1130,86 1130,560 150,560" fill="#2e3d3d" opacity=".55"/>
+<polygon points="150,86 1130,86 1280,0 0,0" fill="#141c1c"/>
+<line x1="150" y1="86" x2="0" y2="0" stroke="#00000066" stroke-width="3"/>
+<line x1="1130" y1="86" x2="1280" y2="0" stroke="#00000066" stroke-width="3"/>
+<line x1="150" y1="560" x2="0" y2="720" stroke="#00000066" stroke-width="3"/>
+<line x1="1130" y1="560" x2="1280" y2="720" stroke="#00000066" stroke-width="3"/>
+<polygon points="640,150 330,720 950,720" fill="#ffdf9e" opacity=".07"/>
+<ellipse cx="640" cy="672" rx="360" ry="42" fill="#ffdf9e" opacity=".10"/>
+${[[326, 586, 190], [127, 596, 96], [594, 588, 130], [1088, 586, 190], [98, 404, 84]].map(([x, y, r]) =>
+  `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="15" fill="#000" opacity=".42"/>`).join("")}
 ${Array.from({ length: 9 }, (_, i) => `<line x1="0" y1="${70 + i * 62}" x2="1280" y2="${70 + i * 62}" stroke="#00000033" stroke-width="2"/>`).join("")}
 ${Array.from({ length: 14 }, (_, i) => `<line x1="${i * 96 + (i % 2) * 40}" y1="0" x2="${i * 96 + (i % 2) * 40}" y2="560" stroke="#00000026" stroke-width="2"/>`).join("")}
 <polygon points="0,560 1280,560 1280,720 0,720" fill="url(#floor)"/>
@@ -308,5 +320,11 @@ ${hotspot("rug", s.items.brassMoth ? "Rug — chalk arrow" : "Rug — a lump ben
 <!-- dust in the lamplight -->
 ${Array.from({ length: 16 }, (_, i) => `<circle class="dust" cx="${240 + (i * 61) % 820}" cy="${180 + (i * 47) % 330}" r="${1.6 + (i % 3)}" fill="#ffdf9e" style="animation-delay:${(i * 0.9).toFixed(1)}s"/>`).join("")}
 <rect width="1280" height="720" fill="none" stroke="#000" stroke-width="26" opacity=".45"/>
+<!-- mechanism banner: the causal rule, readable in three seconds -->
+<g>
+  <rect x="190" y="4" width="900" height="84" rx="10" fill="#0b1414ee" stroke="#c9a24b" stroke-width="2.5"/>
+  <text x="640" y="44" text-anchor="middle" font-size="37" font-weight="bold" letter-spacing="2" fill="#ffd97a" font-family="Georgia">EVERY LOCK RAISES THE TIDE</text>
+  <text x="640" y="74" text-anchor="middle" font-size="20" fill="#7fd4c9" font-family="Georgia">1 room · 3 locks · 12 chained puzzles · 26 hotspots · 3 endings</text>
+</g>
 </svg>`;
 }

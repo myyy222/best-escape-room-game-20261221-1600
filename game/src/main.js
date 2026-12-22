@@ -267,7 +267,9 @@ setInterval(() => {
   } else {
     $("clock").textContent = `${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, "0")}`;
   }
-  const newTide = Math.min(16, 1 + Math.floor(elapsed / 45));
+  // The mechanism, literally: every lock you open raises the tide.
+  const locksOpen = ["brass", "keypad", "wheel"].filter((k) => s.locks[k]).length;
+  const newTide = Math.min(16, 1 + Math.floor(elapsed / 45) + locksOpen * 3);
   if (newTide !== s.tide) { s.tide = newTide; if (!panels.panelOpen()) render(); }
   $("btn-hint").classList.toggle("ready", hintReady(s) && !s.ended);
 }, 1000);
@@ -300,8 +302,10 @@ function preset(name) {
     s.flags.safeOpen = true; s.flags.oiled = true; s.items.tideKey = true;
     render(); openEndingChoice();
   } else {
+    // Cover moment: lock 1 just opened — and the tide answered.
+    s.locks.brass = true; s.tide = 11; s.moves = 52;
     render();
-    ctx.say("<span class=\"who\">The room</span> — three locks, one painting that hides nothing, and a tide climbing the glass. <b>Key, numbers, wheel.</b>", 60000);
+    ctx.say("<span class=\"who\">Lock 1 opens</span> — and the ninth tide climbs the glass. <b>Every lock raises the tide.</b> Key, numbers, wheel — before the room fills.", 60000);
   }
 }
 if (shot) preset(shot);
