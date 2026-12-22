@@ -193,3 +193,24 @@ input[type=range]{width:100%;accent-color:var(--amber);height:34px;cursor:pointe
 .slot .icon{font-size:22px}
 .slot .name{font-size:10px}
 #caption{bottom:10px;max-width:54%;font-size:15px;padding:7px 16px}
+
+/* ---------- v5: the room fills the frame, panels read at a glance ---------- */
+#topbar{padding:3px 14px}
+#chain{padding:2px 12px}
+.chain-step{min-width:42px;font-size:18px}
+.chain-title{font-size:14px}
+#inventory-bar{min-height:60px;padding:4px 14px}
+.slot{width:68px;height:50px}
+.slot .icon{font-size:24px}
+.slot .name{font-size:10.5px}
+#caption{max-width:48%;font-size:16px}
+.card{width:min(760px,94%)}
+.card h2{font-size:28px}
+.panel-art{height:72px}
+.panel-art::after{font-size:40px}
+.keypad{grid-template-columns:repeat(3,88px)}
+.keypad button{height:58px;font-size:25px}
+.readout{font-size:34px;min-height:58px}
+.dial{width:196px;height:196px}
+.dial .needle{height:82px}
+.big-title{font-size:46px}

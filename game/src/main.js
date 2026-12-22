@@ -258,7 +258,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ---------- clock, tide, ambience ----------
-setInterval(() => {
+function tickClock() {
   const elapsed = Math.floor((Date.now() - s.startedAt) / 1000);
   if (s.difficulty === "tide" && !s.ended) {
     const left = Math.max(0, 1200 - elapsed);
@@ -272,7 +272,8 @@ setInterval(() => {
   const newTide = Math.min(16, 1 + Math.floor(elapsed / 45) + locksOpen * 3);
   if (newTide !== s.tide) { s.tide = newTide; if (!panels.panelOpen()) render(); }
   $("btn-hint").classList.toggle("ready", hintReady(s) && !s.ended);
-}, 1000);
+}
+setInterval(tickClock, 1000);
 
 setInterval(() => {
   if (!panels.panelOpen() && $("overlay").hidden && !s.ended && !$("caption").innerHTML) {
@@ -294,24 +295,31 @@ function preset(name) {
   s.used.fuse = true; s.used.copperWire = true;
   ["note", "painting", "tideGauge", "clockNote", "radio", "drawer", "telescope", "barometer"].forEach((id) => s.journal.push(id));
   s.tide = 6; s.moves = 41;
-  if (name === "keypad") { s.flags.safeOpen = true; s.items.tideKey = true; s.locks.brass = true; render(); panels.openKeypad(ctx); }
-  else if (name === "safe") { render(); panels.openSafe(ctx); }
+  if (name === "keypad") {
+    s.flags.safeOpen = true; s.items.tideKey = true; s.locks.brass = true;
+    s.startedAt = Date.now() - 90000; // tide clock: 1 + 90s/45 + 3 = tide 6
+    render(); panels.openKeypad(ctx);
+  }
+  else if (name === "safe") { s.startedAt = Date.now() - 225000; render(); panels.openSafe(ctx); }
   else if (name === "radio") { s.flags.radioTuned = false; delete s.items.copperWire; render(); panels.openRadio(ctx); }
   else if (name === "ending") {
     s.locks = { brass: true, keypad: true, wheel: true };
     s.flags.safeOpen = true; s.flags.oiled = true; s.items.tideKey = true;
+    s.tide = 13; s.startedAt = Date.now() - 135000; // 1 + 135s/45 + 9 = tide 13
     render(); openEndingChoice();
   } else {
-    // Cover moment: lock 1 just opened — and the tide answered.
-    // startedAt back-dated so the tide clock itself holds tide 11:
-    // 1 + 315s/45 + 3 for the opened lock.
-    s.locks.brass = true; s.flags.safeOpen = true; s.items.tideKey = true;
-    s.tide = 11; s.moves = 52; s.startedAt = Date.now() - 315000;
+    // Cover moment: lock 2 just opened — and the tide surged to your knees.
+    // startedAt back-dated so the tide clock itself holds tide 14:
+    // 1 + 315s/45 + 6 for the two opened locks. One wheel left.
+    s.locks.brass = true; s.locks.keypad = true;
+    s.flags.safeOpen = true; s.flags.crankFitted = true; s.items.tideKey = true;
+    s.used.brassKey = true; s.used.crank = true;
+    s.tide = 14; s.moves = 58; s.startedAt = Date.now() - 315000;
     render();
-    ctx.say("<span class=\"who\">Lock 1 opens</span> — and the tide climbs the glass. <b>Key, numbers, wheel</b> — before the room fills.", 60000);
+    ctx.say("<span class=\"who\">Lock 2 opens</span> — and the tide surges in. <b>One wheel left</b> — turn it before the room fills.", 60000);
   }
 }
-if (shot) preset(shot);
+if (shot) { preset(shot); tickClock(); }
 else {
   render();
   ctx.say(INTRO.join(" "), 16000);

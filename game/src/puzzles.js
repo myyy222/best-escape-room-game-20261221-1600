@@ -44,7 +44,7 @@ export function objective(s) {
   if (!f.safeOpen) return "Objective: <b>open the safe</b> — three marks on the gauge are worn bright.";
   if (!s.locks.brass) return "Objective: <b>Lock 1</b> — the brass key, first of three.";
   if (!s.locks.keypad) return "Objective: <b>Lock 2</b> — sails and a forecast: four digits.";
-  if (!s.locks.wheel) return "Objective: <b>Lock 3</b> — fit the crank, turn against the tide.";
+  if (!s.locks.wheel) return s.flags.crankFitted ? "Objective: <b>Lock 3</b> — turn the tide wheel against the tide." : "Objective: <b>Lock 3</b> — fit the crank, turn against the tide.";
   if (!f.oiled) return "Objective: <b>the door itself</b> — oil the hinge before you ask it to move.";
   return "Objective: <b>push the door</b> — and choose what you carry out.";
 }

@@ -16,14 +16,16 @@ function hotspot(action, label, x, y, w, h, inner, done = false) {
 function lockBadge(x, y, n, name, open) {
   const c = open ? "#5fae7a" : "#b4452f";
   return `<g>
-    <circle cx="${x}" cy="${y}" r="21" fill="#171208" stroke="${c}" stroke-width="4"/>
-    <text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-weight="bold" fill="${c}" font-family="Georgia">${open ? "✓" : n}</text>
-    <text x="${x + 30}" y="${y + 6}" font-size="18" fill="#e8dfc8" font-family="Georgia">${name}${open ? " — OPEN" : ""}</text>
+    ${open ? `<circle cx="${x}" cy="${y}" r="34" fill="#5fae7a" opacity=".22"/>` : ""}
+    <circle cx="${x}" cy="${y}" r="25" fill="#171208" stroke="${c}" stroke-width="5"/>
+    <text x="${x}" y="${y + 8}" text-anchor="middle" font-size="24" font-weight="bold" fill="${c}" font-family="Georgia">${open ? "✓" : n}</text>
+    <text x="${x + 36}" y="${y + 7}" font-size="21" font-weight="bold" fill="${open ? "#b6ffd2" : "#e8dfc8"}" font-family="Georgia">${name}${open ? " — OPEN" : ""}</text>
   </g>`;
 }
 
 export function renderRoom(s) {
   const tideY = 252 - Math.min(138, s.tide * 9); // waterline: each lock lifts it 27px
+  const floodY = 724 - Math.min(184, s.tide * 11); // floor flood: each lock lifts it 33px
   const locksOpenCount = ["brass", "keypad", "wheel"].filter((k) => s.locks[k]).length;
   const power = s.flags.power;
   const doorOpen = s.flags.doorOpen;
@@ -108,7 +110,7 @@ ${hotspot("painting", "Painting — Three Ships", 188, 78, 212, 154, `
       <polygon points="${x - 17},168 ${x + 17},168 ${x + 10},180 ${x - 10},180" fill="#2c2114"/>
       <line x1="${x}" y1="168" x2="${x}" y2="112" stroke="#e8dfc8" stroke-width="2.5"/>
       <polygon points="${x},112 ${x},158 ${x + 24},158" fill="#efe3c2"/>
-      <text x="${x + 8}" y="146" text-anchor="middle" font-size="21" font-weight="bold" fill="#7a2d1a" font-family="Georgia">${n}</text>`).join("")}
+      <text x="${x + 8}" y="146" text-anchor="middle" font-size="27" font-weight="bold" fill="#7a2d1a" font-family="Georgia">${n}</text>`).join("")}
   </g>
   <text x="294" y="246" text-anchor="middle" font-size="13" fill="#e8cf8a" font-family="Georgia" font-style="italic">“Three Ships” — sails 2 · 7 · 4</text></g>`)}
 
@@ -233,7 +235,7 @@ ${[990, 1060, 1130, 1196].map((x) => `<line x1="${x}" y1="84" x2="${x}" y2="556"
 <rect x="944" y="150" width="288" height="16" fill="#2c3436"/><rect x="944" y="452" width="288" height="16" fill="#2c3436"/>
 <circle cx="1088" cy="140" r="34" fill="#0e2c3d" stroke="url(#brass)" stroke-width="6"/>
 <path d="M1058 148 q 15 -10 30 0 t 30 0" fill="none" stroke="#7fd4c9" stroke-width="3"/>
-<text x="1088" y="112" text-anchor="middle" font-size="17" letter-spacing="3" fill="#e8cf8a" font-family="Georgia">THE DOOR · 3 LOCKS</text>
+<text x="1088" y="110" text-anchor="middle" font-size="20" font-weight="bold" letter-spacing="3" fill="#e8cf8a" font-family="Georgia">THE DOOR · 3 LOCKS</text>
 ${lockBadge(982, 200, 1, "Brass key", s.locks.brass)}
 ${lockBadge(982, 244, 2, "Keypad code", s.locks.keypad)}
 ${lockBadge(982, 288, 3, "Tide wheel", s.locks.wheel)}
@@ -308,11 +310,14 @@ ${hotspot("rug", s.items.brassMoth ? "Rug — chalk arrow" : "Rug — a lump ben
 </g>
 <!-- tide water flooding the floorboards: higher with every lock opened -->
 <g pointer-events="none">
-<path d="M0 ${724 - s.tide * 4} q 160 -16 320 0 t 320 0 t 320 0 t 320 0 l 0 ${s.tide * 4} l -1280 0 z" fill="#14606e" opacity="${0.34 + Math.min(0.34, s.tide * 0.02)}"/>
-<path d="M0 ${724 - s.tide * 4} q 160 -16 320 0 t 320 0 t 320 0 t 320 0" fill="none" stroke="#7fd4c9" stroke-width="4" opacity=".85"/>
-<ellipse cx="300" cy="${716 - s.tide * 4}" rx="110" ry="9" fill="#bfe8e2" opacity=".20"/>
-<ellipse cx="880" cy="${718 - s.tide * 4}" rx="140" ry="10" fill="#bfe8e2" opacity=".18"/>
-<text x="64" y="${712 - s.tide * 4}" font-size="21" font-weight="bold" fill="#bfe8e2" font-family="Georgia">🌊 TIDE ${s.tide} ▲</text>
+<path d="M0 ${floodY} q 110 -22 220 0 t 220 0 t 220 0 t 220 0 t 220 0 t 220 0 l 0 ${724 - floodY} l -1280 0 z" fill="#14606e" opacity="${0.40 + Math.min(0.30, s.tide * 0.018)}"/>
+<path d="M0 ${floodY + 26} q 110 -18 220 0 t 220 0 t 220 0 t 220 0 t 220 0 t 220 0 l 0 ${698 - floodY} l -1280 0 z" fill="#0d4756" opacity=".45"/>
+<path d="M0 ${floodY} q 110 -22 220 0 t 220 0 t 220 0 t 220 0 t 220 0 t 220 0" fill="none" stroke="#a8e6dc" stroke-width="6" opacity=".95"/>
+<path d="M0 ${floodY + 30} q 110 -16 220 0 t 220 0 t 220 0 t 220 0 t 220 0 t 220 0" fill="none" stroke="#7fd4c9" stroke-width="3" opacity=".55"/>
+${[140, 330, 540, 760, 980, 1180].map((x, i) => `<ellipse cx="${x}" cy="${floodY + 14 + (i % 3) * 22}" rx="${64 + (i % 2) * 30}" ry="8" fill="#dff7f1" opacity=".28"/>`).join("")}
+${[210, 470, 690, 900, 1100].map((x, i) => `<circle cx="${x}" cy="${floodY + 44 + (i % 3) * 26}" r="${4 + (i % 3) * 2}" fill="none" stroke="#bfe8e2" stroke-width="2" opacity=".6"/>`).join("")}
+<rect x="34" y="${floodY - 46}" width="206" height="38" rx="19" fill="#0b2b33ee" stroke="#7fd4c9" stroke-width="2.5"/>
+<text x="137" y="${floodY - 20}" text-anchor="middle" font-size="23" font-weight="bold" fill="#dff7f1" font-family="Georgia">🌊 TIDE ${s.tide} ▲</text>
 </g>
 <!-- jars, bottles and hanging keys: a lived-in room -->
 <g opacity=".92">${[0, 1, 2].map((i) => `<rect x="${852 + i * 24}" y="${470 - (i % 2) * 8}" width="16" height="${30 + (i % 2) * 8}" rx="4" fill="${["#33506e", "#1f6f6b", "#6e3a2a"][i]}" stroke="#00000066"/>`).join("")}
@@ -327,14 +332,14 @@ ${Array.from({ length: 16 }, (_, i) => `<circle class="dust" cx="${240 + (i * 61
 <rect width="1280" height="720" fill="none" stroke="#000" stroke-width="26" opacity=".45"/>
 <!-- mechanism banner: one causal line, readable in three seconds -->
 <g pointer-events="none">
-  <rect x="250" y="2" width="780" height="56" rx="10" fill="#0b1414f2" stroke="#c9a24b" stroke-width="2.5"/>
-  <text x="640" y="42" text-anchor="middle" font-size="38" font-weight="bold" letter-spacing="2" fill="#ffd97a" font-family="Georgia">🌊 EVERY LOCK RAISES THE TIDE 🌊</text>
+  <rect x="205" y="2" width="870" height="64" rx="12" fill="#0b1414f2" stroke="#c9a24b" stroke-width="3"/>
+  <text x="640" y="47" text-anchor="middle" font-size="43" font-weight="bold" letter-spacing="2" fill="#ffd97a" font-family="Georgia">🌊 EVERY LOCK RAISES THE TIDE 🌊</text>
 </g>
 ${locksOpenCount > 0 && !doorOpen ? `
 <!-- the cost of progress, stated where the water answers -->
 <g pointer-events="none">
-  <rect x="238" y="590" width="404" height="46" rx="23" fill="#0b2b33f2" stroke="#7fd4c9" stroke-width="2.5"/>
-  <text x="440" y="621" text-anchor="middle" font-size="23" font-weight="bold" fill="#bfe8e2" font-family="Georgia">🔓 ${locksOpenCount}/3 LOCKS OPEN → TIDE +${locksOpenCount * 3} ▲▲▲</text>
+  <rect x="185" y="584" width="510" height="54" rx="27" fill="#0b2b33f2" stroke="#7fd4c9" stroke-width="3"/>
+  <text x="440" y="620" text-anchor="middle" font-size="26" font-weight="bold" fill="#dff7f1" font-family="Georgia">🔓 ${locksOpenCount}/3 LOCKS OPEN → TIDE +${locksOpenCount * 3} ▲▲▲</text>
 </g>` : ""}
 </svg>`;
 }
